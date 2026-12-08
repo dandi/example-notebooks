@@ -1,0 +1,12 @@
+dandi
+h5py
+matplotlib
+ndx-fiber-photometry
+ndx-hed
+ndx-ophys-devices
+ndx-structured-behavior>=0.2.0
+networkx
+numpy
+pandas
+pynwb>=4.2
+remfile
