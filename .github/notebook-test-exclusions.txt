@@ -33,6 +33,12 @@ dandi/archive_stats.ipynb
 # Legacy tutorial pinned to a years-old NWB API; superseded by newer tutorials.
 tutorials/cosyne_2020/NWB_tutorial_2019.ipynb
 
+# Workshop participant copy: its fill-in-the-blank exercise cells raise
+# NameError until a participant fills them in. The instructor copy,
+# workshop_solutions.ipynb, runs the same code with the blanks filled and
+# stays in the sweep.
+tutorials/neuromatch_isp_2026/workshop.ipynb
+
 # =============================================================================
 # Upstream-package blocked — depends on a package we can't install or use.
 # =============================================================================
@@ -61,10 +67,6 @@ tutorials/cosyne_2023/advanced_asset_search.ipynb
 # Works in Colab (which has libxcb preinstalled).
 000559/dattalab/markowitz_gillis_nature_2023/read_avi.ipynb
 
-# Calls webbrowser.open(), which raises "could not locate runnable browser"
-# in headless CI. Works in Colab.
-001170/ReimerLab/public_demo/001170_demo.ipynb
-
 # =============================================================================
 # Pre-existing notebook content bugs — track + fix in dedicated PRs.
 # =============================================================================
@@ -73,11 +75,6 @@ tutorials/cosyne_2023/advanced_asset_search.ipynb
 # PR #150 fixed `import pandas as pd` but the notebook also uses other names
 # that aren't imported.
 000039/AllenInstitute/Create_manifest.ipynb
-
-# Dandiset 000108's data layout was reorganized after this notebook was
-# written: microscopy/ → micr/, .SPIM.h5 → .SPIM.ome.zarr, and the path
-# pattern changed. Needs a wholesale rewrite, not an API-shape patch.
-000108/chunglab/demo/2021-09-27_dandi-demo.ipynb
 
 # Hardcoded path `../../dandiset/sub-...` to a file no contributor has
 # locally; needs a switch to streaming-from-DANDI.
@@ -92,6 +89,13 @@ tutorials/cosyne_2023/advanced_asset_search.ipynb
 000055/BruntonLab/peterson21/Fig_pow_spectra.ipynb
 000055/BruntonLab/peterson21/Table_coarse_labels.ipynb
 000055/BruntonLab/peterson21/Table_part_characteristics.ipynb
+
+# The only session published in Dandiset 001712 (sub-FD-28) has no
+# lab_meta_data["atlas_registration"], which these two notebooks need for
+# their atlas-overlay sections. The notebooks are ahead of the data; remove
+# once the registered files are uploaded.
+001712/IBL-Widefield/public_demo/processed_widefield.ipynb
+001712/IBL-Widefield/public_demo/anatomical_localization_widefield.ipynb
 
 # =============================================================================
 # Long-running notebooks — exceed the CI per-notebook timeout.

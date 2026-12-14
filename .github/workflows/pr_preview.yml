@@ -15,6 +15,11 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    # Every gh-pages deploy across workflows shares this group so pushes to
+    # the branch never race.
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests jinja2 'dandi>=0.74.0'
+          pip install requests jinja2 nbformat 'dandi>=0.74.0'
 
       - name: Render index
         run: python .github/scripts/collect_and_render.py
@@ -61,6 +66,9 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
     steps:
       - name: Checkout gh-pages
         uses: actions/checkout@v4
