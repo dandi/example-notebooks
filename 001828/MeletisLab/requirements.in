@@ -1,0 +1,8 @@
+dandi
+h5py
+matplotlib
+numpy
+nwb-video-widgets
+pandas
+pynwb>=4.2
+remfile
